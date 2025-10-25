@@ -1,0 +1,632 @@
+/* Reset and base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+
+  
+}
+body {
+
+    
+    flex-direction: column;
+
+    /* --- ده السطر السحري ---
+      بما إنك مخلي العناصر فوق بعض (column)،
+      فـ align-items: center هو اللي بيوسط بالعرض
+    */
+ 
+
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(120deg, #1a3a3a 0%, #0d5f5f 100%);
+  color: #f3f6f6;
+  min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+  width: 100%;
+  background: rgba(20, 52, 52, 0.85);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 6vw;
+}
+.nav-btn {
+  background: rgba(13,95,95,0.2);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  margin: 0 5px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.nav-btn:hover, .nav-btn.active {
+  background: #d4af37;
+  color: #223;
+  box-shadow: 0 0 8px 0 #ffe99a90;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+}
+.hamburger span {
+  width: 26px;
+  height: 3px;
+  background: #fff;
+  margin: 3px 0;
+  border-radius: 1.5px;
+  transition: all 0.3s;
+}
+
+/* Dropdown style */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background: #192f2f;
+  min-width: 180px;
+  box-shadow: 0 2px 16px #0003;
+  z-index: 12;
+  border-radius: 8px;
+  top: 110%;
+  left: 0;
+}
+
+
+#Logo {
+
+ display: block; /* مهم جداً لتجنب أي مسافات إضافية */
+ max-width: 80%; /* زيادة العرض للسماح للوجو بظهور أكبر قليلاً */
+ height: auto; /* للحفاظ على نسبة العرض إلى الارتفاع */
+ margin-bottom: 30px; /* مسافة تحت اللوجو قبل شريط البحث */
+}
+
+/* إضافة تنسيق جديد لتوسيط الـ Logo */
+.logo-wrapper {
+ display: flex; /* لتمكين استخدام Flexbox */
+ justify-content: center; /* لتوسيط المحتوى (اللوجو) أفقياً */
+ align-items: center; /* لتوسيط المحتوى عمودياً (إذا كان هناك مساحة كافية) */
+ margin-top: 50px; /* مسافة من أعلى الهيرو سيكشن */
+ width: 100%; /* ضمان أن الـ div يأخذ العرض الكامل لتوسيط محتواه */
+}
+
+/* يمكنك أيضاً تعديل خصائص الـ .hero لتتحكم في ارتفاعها إذا لزم الأمر */
+.hero {
+    /* الخصائص الحالية */
+    display: flex; /* تأكد أن الهيرو سيكشن يستخدم فليكس بوكس */
+    flex-direction: column; /* لجعل العناصر (اللوجو وشريط البحث) فوق بعض */
+    align-items: center; /* لتوسيط كل المحتوى في الهيرو أفقياً */
+    padding: 20px 0; /* مسافة داخلية من أعلى وأسفل */
+}
+
+/* تعديل حجم الخط للـ .logo-text إذا كنت تستخدمه في مكان آخر */
+/* بما أنك تستخدم صورة للوجو، هذا الجزء قد لا يكون له تأثير مباشر */
+.logo-text {
+    /* الخصائص الحالية */
+    margin-top: 10px;
+    font-family: 'Georgia', serif;
+    font-size: 42px; /* يمكنك تعديل هذا إذا كان اللوجو يحتوي على نص */
+    color: #d4af37;
+    letter-spacing: 1px;
+    font-weight: 700;
+    text-shadow: 0 2px 16px #0008;
+}
+
+/* تعديل هام لشريط البحث ليكون أسفل اللوجو وموسعاً بشكل صحيح */
+.search-container {
+    margin: 32px auto 18px auto; /* حافظ على الهوامش الحالية */
+    width: 100%; /* تأكد أنه يمتد بعرض الهيرو سيكشن */
+    max-width: 640px; /* حافظ على الحد الأقصى للعرض */
+    display: flex;
+    justify-content: center; /* توسيط شريط البحث نفسه */
+}
+.search-input {
+  width: 82%;
+  padding: 14px 20px;
+  font-size: 18px;
+  background: #e4e7ed;
+  border: none;
+  border-radius: 28px 0 0 28px;
+  outline: none;
+  color: #0d5f5f;
+}
+.search-btn {
+  padding: 0 22px;
+  font-size: 21px;
+  border: none;
+  border-radius: 0 28px 28px 0;
+  background: #c7aa43;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.search-btn:hover {
+  background: #ffe99a;
+  color: #0d5f5f;
+}
+
+/* Grid and books */
+.container {
+  width: 96%;
+  max-width: 1240px;
+  margin: auto;
+}
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(218px, 1fr));
+  gap: 32px 24px;
+  margin-top: 32px;
+  margin-bottom: 46px;
+}
+.book-card {
+  background: #f0f0e8;
+  color: #143434;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px #0d5f5f19;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  transition: box-shadow 0.18s, transform 0.18s;
+  position: relative;
+}
+/* ... (كل الأكواد السابقة كما هي) ... */
+
+.book-card:hover {
+ box-shadow: 0 8px 30px #ffe99a60, 0 8px 48px #0d5f5f40;
+ transform: translateY(-3px) scale(1.025);
+}
+
+/* --- التعديل هنا --- */
+/* تم تعديل هذا الكلاس ليتعامل مع الصورة */
+.book-cover {
+width: 100%;
+height: 180px; /* يمكنك تغيير هذا الارتفاع */
+  object-fit: cover; /* تضمن أن الصورة تملأ المكان بدون تشويه */
+border-bottom: 2px solid #c0b03844;
+  /* تم حذف الخصائص القديمة مثل background, display:flex, font-size, ... إلخ */
+}
+/* --- نهاية التعديل --- */
+
+.book-details {
+   padding: 18px 16px 10px 16px;
+    flex: 1;
+}
+
+/* ... (باقي الكود كما هو) ... */
+.book-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 3px 0;
+  color: #0d5f5f;
+}
+.book-author {
+  font-size: 15px;
+  color: #495b5b;
+  font-weight: 500;
+}
+.book-price {
+  font-size: 19px;
+  font-weight: 700;
+  color: #c7aa43;
+  letter-spacing: 0.8px;
+}
+.book-rating {
+  margin: 2px 0 6px 0;
+  color: #e0b700;
+  font-size: 16px;
+}
+
+.btn-card {
+  background: #0d5f5f;
+  color: #fff;
+  border: none;
+  padding: 9px 0;
+  margin-top: 7px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 6px;
+  margin-bottom: 6px;
+  transition: background 0.25s, color 0.25s;
+}
+.btn-card.rent {
+  background: #d4af37;
+  color: #223;
+}
+.btn-card:hover, .btn-card.active {
+  background: #222;
+  color: #ffe99a;
+}
+.btn-card.rent:hover {
+  background: #ffe99a;
+  color: #0d5f5f;
+}
+
+/* Cart, Rent, and General Sections */
+.page-content {
+  display: block;
+  margin-top: 38px;
+}
+.hidden {
+  display: none !important;
+}
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.back-btn {
+  padding: 7px 26px;
+  border: none;
+  background: #0d5f5f;
+  color: #fff;
+  border-radius: 18px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-right: 18px;
+  transition: background 0.2s;
+}
+.back-btn:hover { background: #d4af37; color: #222; }
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.cart-row {
+  display: grid;
+  grid-template-columns: 60px 1fr 120px 80px 40px;
+  gap: 15px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.row-cover {
+  width: 50px;
+  height: 50px;
+  background: #d4af37;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.row-title {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.row-author {
+  display: block;
+  font-size: 12px;
+  color: #ccc;
+  font-weight: normal;
+}
+
+.row-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-sm {
+  padding: 4px 8px;
+  background: #0d5f5f;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.btn-sm:hover {
+  background: #d4af37;
+  color: #222;
+}
+
+.btn-sm.remove {
+  background: #dc3545;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.row-price {
+  font-weight: bold;
+  color: #d4af37;
+}
+
+.cart-summary {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  border-radius: 12px;
+  height: fit-content;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 8px 0;
+}
+
+.summary-row.total {
+  border-top: 2px solid #d4af37;
+  font-weight: bold;
+  font-size: 18px;
+  color: #d4af37;
+}
+
+.balance-info {
+  margin: 20px 0;
+  padding: 15px;
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.balance-label {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.balance-amount {
+  font-size: 24px;
+  font-weight: bold;
+  color: #d4af37;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 15px;
+  background: #d4af37;
+  color: #222;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.checkout-btn:hover {
+  background: #ffe99a;
+}
+
+.continue-link {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.continue-link a {
+  color: #d4af37;
+  text-decoration: none;
+}
+
+.continue-link a:hover {
+  text-decoration: underline;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-cart-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+}
+
+.btn-primary {
+  background: #d4af37;
+  color: #222;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.btn-primary:hover {
+  background: #ffe99a;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.section-header h2 {
+  color: #d4af37;
+  font-size: 28px;
+}
+
+.filter-controls {
+  display: flex;
+  gap: 15px;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid #0d5f5f;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.rental-info {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.rental-period {
+  margin: 10px 0;
+}
+
+.rental-period select {
+  margin-left: 10px;
+  padding: 5px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.rental-cost {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #d4af37;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #d4af37;
+  color: #222;
+  padding: 15px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  transform: translateX(400px);
+  transition: transform 0.3s;
+  z-index: 1000;
+}
+
+.toast.show {
+  transform: translateX(0);
+}
+
+.mobile-cart {
+  display: none;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .books-grid { 
+    gap: 24px 16px; 
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  .logo-text { font-size: 32px; }
+  .nav-btn { font-size: 14px; padding: 8px 14px; }
+  .cart-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-center { display: none; }
+  .hamburger { display: flex; }
+  .mobile-cart {
+    display: block;
+    background: none;
+    border: none;
+    color: #d4af37;
+    font-size: 27px;
+    position: relative;
+    cursor: pointer;
+    margin-left: 10px;
+  }
+  .cart-badge {
+    background: #c7aa43;
+    color: #fff;
+    font-size: 12px;
+    border-radius: 50%;
+    padding: 2px 7px;
+    position: absolute;
+    top: -10px;
+    right: -13px;
+  }
+  .mobile-menu {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 14px;
+    right: 14px;
+    background: rgba(26, 58, 58, 0.95);
+    border-radius: 12px;
+    flex-direction: column;
+    z-index: 50;
+    padding: 18px;
+  }
+  .mobile-link {
+    margin: 0 0 13px 0;
+    color: #fff;
+    font-weight: 600;
+    font-size: 17px;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .mobile-link:hover { 
+    background: #0d5f5f; 
+    color: #ffe99a; 
+  }
+  
+  .cart-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+  
+  .filter-controls {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 470px) {
+  .logo-text { font-size: 23px; }
+  .books-grid { 
+    grid-template-columns: 1fr; 
+    gap: 20px;
+  }
+  .nav-container {
+    padding: 12px 4vw;
+  }
+  .search-container {
+    max-width: 90%;
+  }
+}
